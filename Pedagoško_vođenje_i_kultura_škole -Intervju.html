@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Intervju s kolegama u glazbenoj školi — Pedagoški, organizacijski i kulturni aspekt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --primary-rule: 5px solid var(--primary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e3f2eb;
+      --warning: #b54708;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar & masthead */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .status-tag--saved {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Inset callouts & KPI strip */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kpi-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Toolbar controls */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .toggle-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+
+    .toggle-control input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Form sections */
+    .form-section {
+      border-top: 3px solid var(--primary);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--on-surface);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    .section-meta {
+      margin-left: auto;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Question blocks (Google Forms discipline + Handbook rules) */
+    .question-block {
+      padding: var(--space-md) 0 var(--space-lg) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      border-left: 5px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .question-block:focus-within {
+      border-left-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+      padding-right: var(--space-md);
+    }
+
+    .question-block.has-error {
+      border-left: var(--error-rule);
+      padding-right: var(--space-md);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .q-label {
+      display: block;
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.35;
+      max-width: 62ch;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-required {
+      color: var(--error);
+      font-weight: 800;
+      margin-left: var(--space-xs);
+    }
+
+    .q-type-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .q-hint {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      max-width: 62ch;
+    }
+
+    .q-probe {
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+
+    .q-probe strong {
+      color: var(--tertiary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Text inputs & textareas */
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      max-width: 62ch;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+
+    .text-input--short {
+      max-width: 24rem;
+    }
+
+    .textarea-input {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .char-meta {
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Radio & Checkbox groups */
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    legend.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .option-item.is-selected {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-text {
+      font-size: var(--body-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .other-wrap {
+      margin-top: var(--space-sm);
+      padding-left: var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .other-wrap label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Linear Scale 1-5 (Google Forms style) */
+    .scale-box {
+      max-width: 62ch;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .scale-endpoints {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .scale-endpoints span:last-child {
+      text-align: right;
+    }
+
+    .scale-options {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scale-choice {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: var(--space-xs);
+      border: 2px solid var(--outline);
+      background: var(--background);
+      cursor: pointer;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .scale-choice:hover {
+      background: var(--surface-container-low);
+    }
+
+    .scale-choice input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .scale-choice.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .scale-choice:has(input:focus-visible) {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Likert Matrix Grid */
+    .matrix-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .matrix-table thead th {
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-table thead th:first-child {
+      text-align: left;
+      width: 55%;
+    }
+
+    .matrix-table tbody th {
+      text-align: left;
+      font-weight: 400;
+      padding-right: var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .matrix-cell {
+      text-align: center;
+      min-width: 48px;
+    }
+
+    .matrix-radio-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .matrix-radio-label input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.75rem var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--danger {
+      background: var(--background);
+      color: var(--error);
+      border: 2px solid var(--error);
+      box-shadow: none;
+    }
+
+    .button--danger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Yellow focus (Handbook Treatment 4) */
+    .button:focus-visible,
+    .text-input:focus-visible,
+    .textarea-input:focus-visible,
+    input[type="radio"]:focus-visible,
+    input[type="checkbox"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    a:visited {
+      color: var(--secondary);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Inline status banner */
+    .feedback-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+
+    .feedback-banner--error {
+      border-left: var(--error-rule);
+      color: var(--error);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .feedback-banner--success {
+      border-left: 5px solid var(--positive);
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Sidebar Navigation & Archive */
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    .nav-panel {
+      border-top: 4px solid var(--primary);
+      padding-top: var(--space-md);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .nav-count {
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    /* Archive & Summary Section */
+    .archive-section {
+      border-top: 4px solid var(--on-surface);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .summary-table thead th {
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 700;
+    }
+
+    .summary-table td.num,
+    .summary-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-box {
+      min-height: 220px;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-height: 205px;
+      height: auto;
+      display: block;
+    }
+
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .detail-drawer {
+      border-left: var(--primary-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .detail-list {
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .detail-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .detail-q {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    .detail-a {
+      color: var(--on-surface);
+      white-space: pre-wrap;
+    }
+
+    .sources-footer {
+      border-top: 1px solid var(--on-surface);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive container & page rules */
+    .archive-card-wrap {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 520px) {
+      .export-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: end;
+      }
+    }
+
+    @container (max-width: 519px) {
+      .export-bar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .side-column {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .scale-options {
+        gap: var(--space-xs);
+      }
+      .matrix-table thead th:first-child {
+        width: 42%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <header>
+        <div class="index-header">
+          <span>Istraživački instrument · Glazbena škola</span>
+          <span id="autosave-badge" class="status-tag">Nacrt spreman</span>
+        </div>
+        <h1>Intervju s kolegama u glazbenoj školi</h1>
+        <p class="lede">
+          Strukturirani obrazac za intervjuiranje nastavnika i stručnih suradnika o pedagoškom, organizacijskom i kulturnom aspektu rada škole.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-label">Ispunjenost obrasca</div>
+            <div class="kpi-value" id="kpi-progress">0 / 22</div>
+            <div class="kpi-sub" id="kpi-percent">0% pitanja ispunjeno</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Obavezna pitanja</div>
+            <div class="kpi-value" id="kpi-required">0 / 12</div>
+            <div class="kpi-sub">označena zvjezdicom (*)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Spremljeni intervjui</div>
+            <div class="kpi-value" id="kpi-saved-count">0</div>
+            <div class="kpi-sub">u arhivi odgovora</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Napredak ispunjavanja intervjua">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="inset">
+          <h3>Upute za provedbu intervjua</h3>
+          <p>
+            Obrazac kombinira pitanja zatvorenog tipa (višestruki odabir, potvrdni okviri, linearne skale 1–5 i mreže tvrdnji) te pitanja otvorenog tipa za bilježenje osobnih iskustava kolega. Svaki unos automatski se sprema u nacrt, a završeni intervju možete pohraniti u arhivu i izvesti kao CSV tablicu ili tekstualni zapisnik.
+          </p>
+        </div>
+
+        <div class="toolbar-row">
+          <label class="toggle-control" for="toggle-probes">
+            <input type="checkbox" id="toggle-probes" checked onchange="toggleProbes(this.checked)">
+            <span>Prikaži istraživačke smjernice i potpitanja za anketara</span>
+          </label>
+          <button type="button" class="button button--secondary" onclick="jumpToArchive()">
+            Pregled arhive (<span id="btn-archive-count">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <form id="interview-form" novalidate>
+        <!-- SEKCIJA 1 -->
+        <section class="form-section" id="sec-1" aria-labelledby="sec-1-title">
+          <div class="section-header">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div>
+              <h2 id="sec-1-title">Osnovni podaci i profesionalni profil</h2>
+              <p class="section-desc">Kontekstualni podaci o ulozi, odjelu i radnom iskustvu sugovornika radi usporedbe po skupinama.</p>
+            </div>
+            <span class="section-meta" id="sec-1-count">0 / 4</span>
+          </div>
+
+          <!-- Q1 -->
+          <div class="question-block" id="qblock-q1">
+            <div class="q-header">
+              <label class="q-label" for="q1">
+                <span class="q-num">1.</span>Šifra sugovornika ili inicijali (anonimizirani identifikator)<span class="q-required" aria-hidden="true">*</span>
+              </label>
+              <span class="q-type-tag">Kratki odgovor</span>
+            </div>
+            <p class="q-hint">Radi zaštite anonimnosti u istraživanju koristite šifru (npr. GS-01 ili Nastavnik A).</p>
+            <div class="error-msg is-hidden" id="err-q1" role="alert"></div>
+            <input type="text" id="q1" name="q1" class="text-input text-input--short" maxlength="60" required oninput="handleInputChange('q1', this.value)" placeholder="npr. GS-01">
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block" id="qblock-q2">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q2">
+                <span class="q-num">2.</span>Glavno područje rada u glazbenoj školi<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <p class="q-hint">Odaberite odjel ili funkciju u kojoj ostvarujete većinu radne satnice.</p>
+            <div class="error-msg is-hidden" id="err-q2" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q2">
+              <legend class="sr-only">Glavno područje rada u glazbenoj školi</legend>
+              <div class="option-list" id="opts-q2">
+                <label class="option-item">
+                  <input type="radio" name="q2" value="Nastava instrumenta ili pjevanja" onchange="handleRadioChange('q2', this.value)">
+                  <span class="option-text">Nastava instrumenta ili pjevanja (individualna nastava)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q2" value="Teorijski odjel" onchange="handleRadioChange('q2', this.value)">
+                  <span class="option-text">Teorijski odjel (solfeggio, harmonija, polifonija, povijest glazbe)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q2" value="Skupno muziciranje" onchange="handleRadioChange('q2', this.value)">
+                  <span class="option-text">Skupno muziciranje (zbor, orkestar, komorna glazba, korepeticija)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q2" value="Stručni suradnik ili uprava" onchange="handleRadioChange('q2', this.value)">
+                  <span class="option-text">Stručni suradnik (pedagog, psiholog) ili voditeljstvo / uprava</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q2" value="Ostalo" onchange="handleRadioChange('q2', this.value)">
+                  <span class="option-text">Ostalo (navedite ispod)</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="other-wrap is-hidden" id="q2-other-wrap">
+              <label for="q2_other">Navedite područje rada</label>
+              <input type="text" id="q2_other" class="text-input text-input--short" maxlength="100" oninput="handleInputChange('q2_other', this.value)">
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block" id="qblock-q3">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q3">
+                <span class="q-num">3.</span>Ukupni radni staž u odgojno-obrazovnom sustavu<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <div class="error-msg is-hidden" id="err-q3" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q3">
+              <legend class="sr-only">Ukupni radni staž</legend>
+              <div class="option-list" id="opts-q3">
+                <label class="option-item">
+                  <input type="radio" name="q3" value="0–5 godina" onchange="handleRadioChange('q3', this.value)">
+                  <span class="option-text">0–5 godina (početak karijere)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q3" value="6–10 godina" onchange="handleRadioChange('q3', this.value)">
+                  <span class="option-text">6–10 godina</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q3" value="11–20 godina" onchange="handleRadioChange('q3', this.value)">
+                  <span class="option-text">11–20 godina</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q3" value="21 i više godina" onchange="handleRadioChange('q3', this.value)">
+                  <span class="option-text">21 i više godina</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q4 -->
+          <div class="question-block" id="qblock-q4">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q4">
+                <span class="q-num">4.</span>Razine i oblici rada u kojima sudjelujete
+              </span>
+              <span class="q-type-tag">Potvrdni okviri (više odgovora)</span>
+            </div>
+            <p class="q-hint">Možete označiti sve primjenjive odgovore.</p>
+            <fieldset aria-labelledby="lbl-q4">
+              <legend class="sr-only">Razine i oblici rada</legend>
+              <div class="option-list" id="opts-q4">
+                <label class="option-item">
+                  <input type="checkbox" name="q4" value="Predškolski glazbeni program" onchange="handleCheckboxChange('q4')">
+                  <span class="option-text">Predškolski glazbeni program / početnički solfeggio</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q4" value="Osnovna glazbena škola" onchange="handleCheckboxChange('q4')">
+                  <span class="option-text">Osnovna glazbena škola</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q4" value="Srednja glazbena škola" onchange="handleCheckboxChange('q4')">
+                  <span class="option-text">Srednja glazbena škola</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q4" value="Pripreme za natjecanja i javne produkcije" onchange="handleCheckboxChange('q4')">
+                  <span class="option-text">Pripreme učenika za natjecanja, smotre i javne nastupe</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- SEKCIJA 2 -->
+        <section class="form-section" id="sec-2" aria-labelledby="sec-2-title">
+          <div class="section-header">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div>
+              <h2 id="sec-2-title">Pedagoški aspekt</h2>
+              <p class="section-desc">Poučavanje, formativno vrednovanje, razvoj metakognicije, motivacija učenika i relacijski autoritet.</p>
+            </div>
+            <span class="section-meta" id="sec-2-count">0 / 6</span>
+          </div>
+
+          <!-- Q5 -->
+          <div class="question-block" id="qblock-q5">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q5">
+                <span class="q-num">5.</span>Na čemu se u praksi glazbene škole najčešće temelji Vaš nastavnički autoritet?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> Istraživanja pokazuju da većina nastavnika (oko 65%) autoritet gradi kroz kvalitetan odnos s učenikom, a manji dio primarno kroz predmetno znanje (19%). Pitajte kolegu kako se taj odnos mijenja u nastavi „jedan na jedan”.
+            </div>
+            <div class="error-msg is-hidden" id="err-q5" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q5">
+              <legend class="sr-only">Temelj nastavničkog autoriteta</legend>
+              <div class="option-list" id="opts-q5">
+                <label class="option-item">
+                  <input type="radio" name="q5" value="Kvalitetan odnos i povjerenje s učenikom" onchange="handleRadioChange('q5', this.value)">
+                  <span class="option-text">Na kvalitetnom odnosu, razumijevanju i međusobnom povjerenju s učenikom (relacijski autoritet)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q5" value="Stručno i umjetničko znanje" onchange="handleRadioChange('q5', this.value)">
+                  <span class="option-text">Na visokoj razini stručnog znanja i umjetničkog ugleda nastavnika</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q5" value="Jasna pravila i visoka očekivanja" onchange="handleRadioChange('q5', this.value)">
+                  <span class="option-text">Na jasnim pravilima, dosljednosti i visokim radnim očekivanjima (autoritativni stil)</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q5" value="Kombinacija podrške i akademskog poticaja" onchange="handleRadioChange('q5', this.value)">
+                  <span class="option-text">Na ravnoteži emocionalne sigurnosti i visokih umjetničko-pedagoških ciljeva</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q6 -->
+          <div class="question-block" id="qblock-q6">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q6">
+                <span class="q-num">6.</span>U kojoj mjeri vrednovanje u našoj školi služi kao formativna povratna informacija za učenje, a ne samo za brojčano mjerenje napretka?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Skala procjene (1–5)</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> U glazbenom odgoju brojčane ocjene (npr. 4 ili 5) bez konteksta često ne pokazuju napreduje li darovit učenik premalo ili se manje darovit učenik iznimno trudi. Provjerite koliko su opisni komentari zastupljeni na ispitima i satima.
+            </div>
+            <div class="error-msg is-hidden" id="err-q6" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q6">
+              <legend class="sr-only">Procjena formativnog vrednovanja</legend>
+              <div class="scale-box">
+                <div class="scale-endpoints">
+                  <span>1 — Dominira puko brojčano ocjenjivanje</span>
+                  <span>5 — Dominira poticajna formativna povratna informacija</span>
+                </div>
+                <div class="scale-options" id="scale-q6">
+                  <label class="scale-choice"><input type="radio" name="q6" value="1" onchange="handleScaleChange('q6', this.value)"><span>1</span></label>
+                  <label class="scale-choice"><input type="radio" name="q6" value="2" onchange="handleScaleChange('q6', this.value)"><span>2</span></label>
+                  <label class="scale-choice"><input type="radio" name="q6" value="3" onchange="handleScaleChange('q6', this.value)"><span>3</span></label>
+                  <label class="scale-choice"><input type="radio" name="q6" value="4" onchange="handleScaleChange('q6', this.value)"><span>4</span></label>
+                  <label class="scale-choice"><input type="radio" name="q6" value="5" onchange="handleScaleChange('q6', this.value)"><span>5</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q7 -->
+          <div class="question-block" id="qblock-q7">
+            <div class="q-header">
+              <label class="q-label" for="q7">
+                <span class="q-num">7.</span>Kako kod učenika razvijate metakogniciju (učenje kako samostalno vježbati) i sigurnost da pogreške dožive bez straha od osude?<span class="q-required" aria-hidden="true">*</span>
+              </label>
+              <span class="q-type-tag">Duži tekst</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> Istražite uči li nastavnik učenike tehnikama svjesnog, sporog i ciljanog ponavljanja te kako reagira na grešku (model: razumijevanje učenika → samopoštovanje → samopouzdanje → dublji angažman).
+            </div>
+            <div class="error-msg is-hidden" id="err-q7" role="alert"></div>
+            <textarea id="q7" name="q7" class="textarea-input" rows="4" required oninput="handleInputChange('q7', this.value)" placeholder="Zabilježite konkretne postupke sa sata, način zadavanja zadaće za vježbanje i rad s tremom…"></textarea>
+            <div class="char-meta" id="meta-q7">0 znakova</div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="question-block" id="qblock-q8">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q8">
+                <span class="q-num">8.</span>Koje pristupe najčešće primjenjujete za očuvanje unutarnje motivacije i dobrobiti učenika?
+              </span>
+              <span class="q-type-tag">Potvrdni okviri (više odgovora)</span>
+            </div>
+            <fieldset aria-labelledby="lbl-q8">
+              <legend class="sr-only">Pristupi očuvanju motivacije učenika</legend>
+              <div class="option-list" id="opts-q8">
+                <label class="option-item">
+                  <input type="checkbox" name="q8" value="Povezivanje repertoara s interesima učenika" onchange="handleCheckboxChange('q8')">
+                  <span class="option-text">Povezivanje repertoara i zadataka sa životnim iskustvom i glazbenim interesima učenika</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q8" value="Individualizirani planovi i tempo rada" onchange="handleCheckboxChange('q8')">
+                  <span class="option-text">Individualizirani planovi učenja i prilagodba tempa potrebama svakog učenika</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q8" value="Suradničko i komorno muziciranje" onchange="handleCheckboxChange('q8')">
+                  <span class="option-text">Poticanje suradnje kroz komorne sastave i zajedničke razredne projekte</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q8" value="Nastupi bez natjecateljskog pritiska" onchange="handleCheckboxChange('q8')">
+                  <span class="option-text">Stvaranje prilika za javni nastup bez pritiska natjecanja i rangiranja</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q8" value="Uključivanje učenika u samovrednovanje" onchange="handleCheckboxChange('q8')">
+                  <span class="option-text">Uključivanje učenika u samoprocjenu i zajedničko postavljanje ciljeva</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q9 -->
+          <div class="question-block" id="qblock-q9">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q9">
+                <span class="q-num">9.</span>Procijenite sljedeće tvrdnje o pedagoškoj praksi u našoj školi<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Mreža procjene (1–5)</span>
+            </div>
+            <p class="q-hint">1 = Uopće se ne slažem · 2 = Uglavnom se ne slažem · 3 = Djelomično · 4 = Uglavnom se slažem · 5 = U potpunosti se slažem</p>
+            <div class="error-msg is-hidden" id="err-q9" role="alert"></div>
+            <div class="matrix-wrap">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tvrdnja</th>
+                    <th scope="col">1</th>
+                    <th scope="col">2</th>
+                    <th scope="col">3</th>
+                    <th scope="col">4</th>
+                    <th scope="col">5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Nastavnici imaju dovoljno pedagoške autonomije za prilagodbu metoda i programa pojedinom učeniku.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_1" value="1" aria-label="Tvrdnja 9.1 ocjena 1" onchange="handleMatrixChange('q9_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_1" value="2" aria-label="Tvrdnja 9.1 ocjena 2" onchange="handleMatrixChange('q9_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_1" value="3" aria-label="Tvrdnja 9.1 ocjena 3" onchange="handleMatrixChange('q9_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_1" value="4" aria-label="Tvrdnja 9.1 ocjena 4" onchange="handleMatrixChange('q9_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_1" value="5" aria-label="Tvrdnja 9.1 ocjena 5" onchange="handleMatrixChange('q9_1', this.value)"></label></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">U školi se podjednako cijene cjelovit osobni razvoj učenika i rezultati na natjecanjima.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_2" value="1" aria-label="Tvrdnja 9.2 ocjena 1" onchange="handleMatrixChange('q9_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_2" value="2" aria-label="Tvrdnja 9.2 ocjena 2" onchange="handleMatrixChange('q9_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_2" value="3" aria-label="Tvrdnja 9.2 ocjena 3" onchange="handleMatrixChange('q9_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_2" value="4" aria-label="Tvrdnja 9.2 ocjena 4" onchange="handleMatrixChange('q9_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_2" value="5" aria-label="Tvrdnja 9.2 ocjena 5" onchange="handleMatrixChange('q9_2', this.value)"></label></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rana prepoznavanja poteškoća u učenju i suradnja sa stručnim suradnikom provode se pravovremeno.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_3" value="1" aria-label="Tvrdnja 9.3 ocjena 1" onchange="handleMatrixChange('q9_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_3" value="2" aria-label="Tvrdnja 9.3 ocjena 2" onchange="handleMatrixChange('q9_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_3" value="3" aria-label="Tvrdnja 9.3 ocjena 3" onchange="handleMatrixChange('q9_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_3" value="4" aria-label="Tvrdnja 9.3 ocjena 4" onchange="handleMatrixChange('q9_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q9_3" value="5" aria-label="Tvrdnja 9.3 ocjena 5" onchange="handleMatrixChange('q9_3', this.value)"></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="question-block" id="qblock-q10">
+            <div class="q-header">
+              <label class="q-label" for="q10">
+                <span class="q-num">10.</span>Što smatrate najvećim suvremenim pedagoškim izazovom u glazbenoj školi?
+              </label>
+              <span class="q-type-tag">Duži tekst</span>
+            </div>
+            <p class="q-hint">Primjerice: održavanje pažnje učenika, preopterećenost školskim obvezama, odustajanje u višim razredima ili socio-emocionalne potrebe.</p>
+            <textarea id="q10" name="q10" class="textarea-input" rows="3" oninput="handleInputChange('q10', this.value)" placeholder="Zapišite glavne izazove i zapažanja sugovornika…"></textarea>
+            <div class="char-meta" id="meta-q10">0 znakova</div>
+          </div>
+        </section>
+
+        <!-- SEKCIJA 3 -->
+        <section class="form-section" id="sec-3" aria-labelledby="sec-3-title">
+          <div class="section-header">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div>
+              <h2 id="sec-3-title">Organizacijski aspekt</h2>
+              <p class="section-desc">Upravljanje školom, podjela uloga, administrativno opterećenje, resursi i profesionalno usavršavanje.</p>
+            </div>
+            <span class="section-meta" id="sec-3-count">0 / 6</span>
+          </div>
+
+          <!-- Q11 -->
+          <div class="question-block" id="qblock-q11">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q11">
+                <span class="q-num">11.</span>Koliko postojeća organizacija i administrativni zahtjevi ostavljaju prostora za kvalitetan pedagoški i umjetnički rad?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Skala procjene (1–5)</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> Komparativne studije ravnatelja i nastavnika ukazuju na čest raskorak između birokratskih zahtjeva (vođenje evidencija, obrasci) i vremena za instruktivno vodstvo i rad s učenicima.
+            </div>
+            <div class="error-msg is-hidden" id="err-q11" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q11">
+              <legend class="sr-only">Omjer administracije i pedagoškog rada</legend>
+              <div class="scale-box">
+                <div class="scale-endpoints">
+                  <span>1 — Administracija ozbiljno opterećuje nastavu</span>
+                  <span>5 — Organizacija rasterećuje nastavnike i podržava rad</span>
+                </div>
+                <div class="scale-options" id="scale-q11">
+                  <label class="scale-choice"><input type="radio" name="q11" value="1" onchange="handleScaleChange('q11', this.value)"><span>1</span></label>
+                  <label class="scale-choice"><input type="radio" name="q11" value="2" onchange="handleScaleChange('q11', this.value)"><span>2</span></label>
+                  <label class="scale-choice"><input type="radio" name="q11" value="3" onchange="handleScaleChange('q11', this.value)"><span>3</span></label>
+                  <label class="scale-choice"><input type="radio" name="q11" value="4" onchange="handleScaleChange('q11', this.value)"><span>4</span></label>
+                  <label class="scale-choice"><input type="radio" name="q11" value="5" onchange="handleScaleChange('q11', this.value)"><span>5</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q12 -->
+          <div class="question-block" id="qblock-q12">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q12">
+                <span class="q-num">12.</span>Koji organizacijski čimbenici najizraženije otežavaju Vaš svakodnevni rad?
+              </span>
+              <span class="q-type-tag">Potvrdni okviri (više odgovora)</span>
+            </div>
+            <p class="q-hint">Označite sve čimbenike koji predstavljaju značajan izvor radnog stresa ili zastoja.</p>
+            <fieldset aria-labelledby="lbl-q12">
+              <legend class="sr-only">Organizacijski čimbenici koji otežavaju rad</legend>
+              <div class="option-list" id="opts-q12">
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Nejasne radne uloge i podjela poslova" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Nejasne radne uloge i preklapanje zaduženja (koncerti, dežurstva, zamjene)</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Složenost rasporeda i usklađivanje s redovnom školom" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Složenost izrade rasporeda i usklađivanja satnice s redovnom školom učenika</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Nedostatak prostora, instrumenata i tehničke podrške" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Nedostatak učionica, održavanje instrumenata i opterećenost nenastavnih službi</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Nedostatna komunikacija s upravom i sudjelovanje u odlukama" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Nedostatna dvosmjerna komunikacija s upravom i slaba uključenost u odluke</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Birokratsko izvještavanje i učestale promjene propisa" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Opsežno administrativno izvještavanje i nepripremljene promjene propisa</span>
+                </label>
+                <label class="option-item">
+                  <input type="checkbox" name="q12" value="Neravnoteža radnog i privatnog života" onchange="handleCheckboxChange('q12')">
+                  <span class="option-text">Prelijevanje radnih obveza u večernje sate i vikende (neravnoteža radnog i privatnog života)</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q13 -->
+          <div class="question-block" id="qblock-q13">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q13">
+                <span class="q-num">13.</span>Kako biste opisali prevladavajuću strukturu upravljanja i donošenja odluka u našoj školi?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <div class="error-msg is-hidden" id="err-q13" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q13">
+              <legend class="sr-only">Struktura upravljanja i donošenja odluka</legend>
+              <div class="option-list" id="opts-q13">
+                <label class="option-item">
+                  <input type="radio" name="q13" value="Omogućujuća struktura" onchange="handleRadioChange('q13', this.value)">
+                  <span class="option-text">Omogućujuća struktura — pravila i procedure služe kao fleksibilan oslonac nastavnicima</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q13" value="Raspodijeljeno vodstvo" onchange="handleRadioChange('q13', this.value)">
+                  <span class="option-text">Raspodijeljeno vodstvo — pročelnici odjela, timovi i pedagog ravnopravno oblikuju odluke</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q13" value="Tradicionalna hijerarhija" onchange="handleRadioChange('q13', this.value)">
+                  <span class="option-text">Tradicionalna hijerarhija — uprava donosi odluke odozgo, a nastavnici ih izvršavaju</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q13" value="Nejasna struktura" onchange="handleRadioChange('q13', this.value)">
+                  <span class="option-text">Nejasna struktura — mnogo toga ovisi o trenutnom snalaženju bez dosljednih kriterija</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q14 -->
+          <div class="question-block" id="qblock-q14">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q14">
+                <span class="q-num">14.</span>Koliko je sustav stručnog usavršavanja i podrške u školi usklađen s Vašim stvarnim potrebama?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Skala procjene (1–5)</span>
+            </div>
+            <div class="error-msg is-hidden" id="err-q14" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q14">
+              <legend class="sr-only">Usklađenost stručnog usavršavanja</legend>
+              <div class="scale-box">
+                <div class="scale-endpoints">
+                  <span>1 — Formalno i nepovezano s praksom</span>
+                  <span>5 — Ciljano, sustavno i korisno u nastavi</span>
+                </div>
+                <div class="scale-options" id="scale-q14">
+                  <label class="scale-choice"><input type="radio" name="q14" value="1" onchange="handleScaleChange('q14', this.value)"><span>1</span></label>
+                  <label class="scale-choice"><input type="radio" name="q14" value="2" onchange="handleScaleChange('q14', this.value)"><span>2</span></label>
+                  <label class="scale-choice"><input type="radio" name="q14" value="3" onchange="handleScaleChange('q14', this.value)"><span>3</span></label>
+                  <label class="scale-choice"><input type="radio" name="q14" value="4" onchange="handleScaleChange('q14', this.value)"><span>4</span></label>
+                  <label class="scale-choice"><input type="radio" name="q14" value="5" onchange="handleScaleChange('q14', this.value)"><span>5</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q15 -->
+          <div class="question-block" id="qblock-q15">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q15">
+                <span class="q-num">15.</span>Koji oblik profesionalnog razvoja Vam osobno donosi najveću praktičnu vrijednost?
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> U hrvatskim školama nastavnici rijetko imaju priliku za kolegijalno promatranje nastave (tzv. <em>learning walks</em>) te pretežno rade samostalno. Ispitajte postoji li spremnost na takvu razmjenu u glazbenoj školi.
+            </div>
+            <fieldset aria-labelledby="lbl-q15">
+              <legend class="sr-only">Najvredniji oblik profesionalnog razvoja</legend>
+              <div class="option-list" id="opts-q15">
+                <label class="option-item">
+                  <input type="radio" name="q15" value="Stručni skupovi i radionice s kolegama" onchange="handleRadioChange('q15', this.value)">
+                  <span class="option-text">Radionice, seminari i razmjena iskustava s kolegama iste struke</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q15" value="Uzajamni posjeti satima i mentorski rad" onchange="handleRadioChange('q15', this.value)">
+                  <span class="option-text">Kolegijalno promatranje nastave, otvoreni sati i mentorski rad u školi</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q15" value="Suradnja sa stručnim suradnikom pedagogom" onchange="handleRadioChange('q15', this.value)">
+                  <span class="option-text">Savjetovanje sa stručnim suradnikom pedagogom o metodici i radu s učenicima</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q15" value="Individualno stručno i umjetničko usavršavanje" onchange="handleRadioChange('q15', this.value)">
+                  <span class="option-text">Samostalno proučavanje literature, majstorski tečajevi i koncertna aktivnost</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q16 -->
+          <div class="question-block" id="qblock-q16">
+            <div class="q-header">
+              <label class="q-label" for="q16">
+                <span class="q-num">16.</span>Kada biste mogli unaprijediti jedan organizacijski proces u školi (npr. planiranje produkcija, nabavu i servis instrumenata, raspored prostorija ili komunikaciju s roditeljima), što biste promijenili i kako?
+              </label>
+              <span class="q-type-tag">Duži tekst</span>
+            </div>
+            <textarea id="q16" name="q16" class="textarea-input" rows="4" oninput="handleInputChange('q16', this.value)" placeholder="Opišite konkretan organizacijski prijedlog iz perspektive sugovornika…"></textarea>
+            <div class="char-meta" id="meta-q16">0 znakova</div>
+          </div>
+        </section>
+
+        <!-- SEKCIJA 4 -->
+        <section class="form-section" id="sec-4" aria-labelledby="sec-4-title">
+          <div class="section-header">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div>
+              <h2 id="sec-4-title">Kulturni i relacijski aspekt</h2>
+              <p class="section-desc">Školski etos, zajedničke vrijednosti, dimenzije povjerenja, timska suradnja i odnos s roditeljima.</p>
+            </div>
+            <span class="section-meta" id="sec-4-count">0 / 6</span>
+          </div>
+
+          <!-- Q17 -->
+          <div class="question-block" id="qblock-q17">
+            <div class="q-header">
+              <label class="q-label" for="q17">
+                <span class="q-num">17.</span>Koje temeljne vrijednosti, tradicije ili nepisana pravila (školski etos) najviše određuju identitet naše glazbene škole?<span class="q-required" aria-hidden="true">*</span>
+              </label>
+              <span class="q-type-tag">Duži tekst</span>
+            </div>
+            <div class="q-probe" data-probe>
+              <strong>Smjernica za razgovor:</strong> U teoriji odgojnog vodstva škola se često uspoređuje s orkestrom u kojem različiti pojedinci dijele praksu stvaranja glazbe i suradnje. Pitajte kolegu po čemu bi novi nastavnik već u prvom tjednu prepoznao „duh” ove škole.
+            </div>
+            <div class="error-msg is-hidden" id="err-q17" role="alert"></div>
+            <textarea id="q17" name="q17" class="textarea-input" rows="4" required oninput="handleInputChange('q17', this.value)" placeholder="Zabilježite ključne vrijednosti, rituale (npr. produkcije, svečani koncerti) i nepisana pravila kolektiva…"></textarea>
+            <div class="char-meta" id="meta-q17">0 znakova</div>
+          </div>
+
+          <!-- Q18 -->
+          <div class="question-block" id="qblock-q18">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q18">
+                <span class="q-num">18.</span>Procijenite razinu relacijskog povjerenja i otvorenosti komunikacije u kolektivu<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Mreža procjene (1–5)</span>
+            </div>
+            <p class="q-hint">1 = Gotovo nikad · 2 = Rijetko · 3 = Povremeno · 4 = Često · 5 = Gotovo uvijek</p>
+            <div class="error-msg is-hidden" id="err-q18" role="alert"></div>
+            <div class="matrix-wrap">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Dimenzija povjerenja i klime</th>
+                    <th scope="col">1</th>
+                    <th scope="col">2</th>
+                    <th scope="col">3</th>
+                    <th scope="col">4</th>
+                    <th scope="col">5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Među kolegama postoji povjerenje koje omogućuje otvoreno traženje pomoći i dijeljenje poteškoća bez straha od procjene nesposobnosti.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_1" value="1" aria-label="Tvrdnja 18.1 ocjena 1" onchange="handleMatrixChange('q18_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_1" value="2" aria-label="Tvrdnja 18.1 ocjena 2" onchange="handleMatrixChange('q18_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_1" value="3" aria-label="Tvrdnja 18.1 ocjena 3" onchange="handleMatrixChange('q18_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_1" value="4" aria-label="Tvrdnja 18.1 ocjena 4" onchange="handleMatrixChange('q18_1', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_1" value="5" aria-label="Tvrdnja 18.1 ocjena 5" onchange="handleMatrixChange('q18_1', this.value)"></label></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vodstvo škole pokazuje dosljednost, iskrenost i brigu za dobrobit zaposlenika.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_2" value="1" aria-label="Tvrdnja 18.2 ocjena 1" onchange="handleMatrixChange('q18_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_2" value="2" aria-label="Tvrdnja 18.2 ocjena 2" onchange="handleMatrixChange('q18_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_2" value="3" aria-label="Tvrdnja 18.2 ocjena 3" onchange="handleMatrixChange('q18_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_2" value="4" aria-label="Tvrdnja 18.2 ocjena 4" onchange="handleMatrixChange('q18_2', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_2" value="5" aria-label="Tvrdnja 18.2 ocjena 5" onchange="handleMatrixChange('q18_2', this.value)"></label></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Na sjednicama i stručnim aktivima različita ili kritička mišljenja primaju se s uvažavanjem.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_3" value="1" aria-label="Tvrdnja 18.3 ocjena 1" onchange="handleMatrixChange('q18_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_3" value="2" aria-label="Tvrdnja 18.3 ocjena 2" onchange="handleMatrixChange('q18_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_3" value="3" aria-label="Tvrdnja 18.3 ocjena 3" onchange="handleMatrixChange('q18_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_3" value="4" aria-label="Tvrdnja 18.3 ocjena 4" onchange="handleMatrixChange('q18_3', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_3" value="5" aria-label="Tvrdnja 18.3 ocjena 5" onchange="handleMatrixChange('q18_3', this.value)"></label></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Suradnja između instrumentalnih, pjevačkih i teorijskih odjela je stvarna i redovita.</th>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_4" value="1" aria-label="Tvrdnja 18.4 ocjena 1" onchange="handleMatrixChange('q18_4', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_4" value="2" aria-label="Tvrdnja 18.4 ocjena 2" onchange="handleMatrixChange('q18_4', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_4" value="3" aria-label="Tvrdnja 18.4 ocjena 3" onchange="handleMatrixChange('q18_4', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_4" value="4" aria-label="Tvrdnja 18.4 ocjena 4" onchange="handleMatrixChange('q18_4', this.value)"></label></td>
+                    <td class="matrix-cell"><label class="matrix-radio-label"><input type="radio" name="q18_4" value="5" aria-label="Tvrdnja 18.4 ocjena 5" onchange="handleMatrixChange('q18_4', this.value)"></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Q19 -->
+          <div class="question-block" id="qblock-q19">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q19">
+                <span class="q-num">19.</span>Kako biste opisali odnos između individualnog rada u klasi i zajedničke odgovornosti kolektiva?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Višestruki odabir</span>
+            </div>
+            <div class="error-msg is-hidden" id="err-q19" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q19">
+              <legend class="sr-only">Odnos individualnog rada i zajedničke odgovornosti</legend>
+              <div class="option-list" id="opts-q19">
+                <label class="option-item">
+                  <input type="radio" name="q19" value="Profesionalna zajednica učenja" onchange="handleRadioChange('q19', this.value)">
+                  <span class="option-text">Profesionalna zajednica učenja — kolege dijele odgovornost za napredak svih učenika i međusobno uče</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q19" value="Prigodna suradnja" onchange="handleRadioChange('q19', this.value)">
+                  <span class="option-text">Prigodna suradnja — surađujemo oko ispita, smotri i koncerata, dok je svakodnevni rad odvojen</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q19" value="Izoliranost u klasama" onchange="handleRadioChange('q19', this.value)">
+                  <span class="option-text">Izražen individualizam — nastavnici su zatvoreni u vlastite učionice uz rijetku razmjenu prakse</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="q19" value="Formalna ili potaknuta kolegijalnost" onchange="handleRadioChange('q19', this.value)">
+                  <span class="option-text">Formalna kolegijalnost — suradnja se odvija ponajprije kad to traže propisi ili uprava</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q20 -->
+          <div class="question-block" id="qblock-q20">
+            <div class="q-header">
+              <span class="q-label" id="lbl-q20">
+                <span class="q-num">20.</span>Kako ocjenjujete suradnju i povjerenje između škole, roditelja i lokalne zajednice?<span class="q-required" aria-hidden="true">*</span>
+              </span>
+              <span class="q-type-tag">Skala procjene (1–5)</span>
+            </div>
+            <div class="error-msg is-hidden" id="err-q20" role="alert"></div>
+            <fieldset aria-labelledby="lbl-q20">
+              <legend class="sr-only">Suradnja s roditeljima i zajednicom</legend>
+              <div class="scale-box">
+                <div class="scale-endpoints">
+                  <span>1 — Odnos sveden na formalne obavijesti</span>
+                  <span>5 — Snažno partnerstvo i uzajamno povjerenje</span>
+                </div>
+                <div class="scale-options" id="scale-q20">
+                  <label class="scale-choice"><input type="radio" name="q20" value="1" onchange="handleScaleChange('q20', this.value)"><span>1</span></label>
+                  <label class="scale-choice"><input type="radio" name="q20" value="2" onchange="handleScaleChange('q20', this.value)"><span>2</span></label>
+                  <label class="scale-choice"><input type="radio" name="q20" value="3" onchange="handleScaleChange('q20', this.value)"><span>3</span></label>
+                  <label class="scale-choice"><input type="radio" name="q20" value="4" aria-label="4" onchange="handleScaleChange('q20', this.value)"><span>4</span></label>
+                  <label class="scale-choice"><input type="radio" name="q20" value="5" onchange="handleScaleChange('q20', this.value)"><span>5</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Q21 -->
+          <div class="question-block" id="qblock-q21">
+            <div class="q-header">
+              <label class="q-label" for="q21">
+                <span class="q-num">21.</span>Što najviše gradi, a što najbrže narušava povjerenje u našem kolektivu? Navedite konkretan primjer situacije (bez imena) koja dobro oslikava kulturu škole.
+              </label>
+              <span class="q-type-tag">Duži tekst</span>
+            </div>
+            <textarea id="q21" name="q21" class="textarea-input" rows="4" oninput="handleInputChange('q21', this.value)" placeholder="Zapišite primjer pozitivne prakse ili situacije u kojoj je kultura suradnje stavljena na kušnju…"></textarea>
+            <div class="char-meta" id="meta-q21">0 znakova</div>
+          </div>
+
+          <!-- Q22 -->
+          <div class="question-block" id="qblock-q22">
+            <div class="q-header">
+              <label class="q-label" for="q22">
+                <span class="q-num">22.</span>Završna poruka sugovornika: koji je jedan konkretan korak kojim bismo u idućoj školskoj godini najviše unaprijedili rad i kulturu škole?
+              </label>
+              <span class="q-type-tag">Kratki odgovor</span>
+            </div>
+            <input type="text" id="q22" name="q22" class="text-input" maxlength="220" oninput="handleInputChange('q22', this.value)" placeholder="Sažmite ključnu preporuku kolege u jednoj rečenici…">
+          </div>
+        </section>
+
+        <!-- Form Feedback & Actions -->
+        <div id="form-feedback" class="feedback-banner is-hidden" role="status" aria-live="polite"></div>
+
+        <div class="button-row">
+          <button type="button" class="button" onclick="saveInterviewToArchive()">
+            Spremi intervju u arhivu
+          </button>
+          <button type="button" class="button button--secondary" onclick="clearCurrentDraft(this)">
+            Očisti trenutni obrazac
+          </button>
+        </div>
+      </form>
+
+      <!-- ARHIVA I ANALIZA ODGOVORA -->
+      <section class="archive-section archive-card-wrap" id="archive-section" aria-labelledby="archive-title">
+        <div>
+          <h2 id="archive-title">Arhiva i sažetak prikupljenih intervjua</h2>
+          <p class="section-desc">
+            Usporedite procjene kolega po pedagoškom, organizacijskom i kulturnom aspektu te preuzmite objedinjene podatke za daljnju obradu.
+          </p>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" class="button button--secondary" onclick="exportArchiveCsv()">
+            Preuzmi CSV tablicu (Excel)
+          </button>
+          <button type="button" class="button button--secondary" onclick="exportArchiveTxt()">
+            Preuzmi zapisnik intervjua (.txt)
+          </button>
+          <button type="button" class="button button--secondary" onclick="loadSampleInterviews()">
+            Učitaj 3 ogledna intervjua
+          </button>
+          <button type="button" class="button button--danger" onclick="clearAllArchive(this)">
+            Obriši cijelu arhivu
+          </button>
+        </div>
+
+        <div id="archive-feedback" class="feedback-banner is-hidden" role="status" aria-live="polite"></div>
+
+        <div id="archive-content">
+          <div class="empty-state">
+            <h3>Arhiva intervjua još je prazna</h3>
+            <p>
+              Ispunite gornji obrazac i kliknite <strong>Spremi intervju u arhivu</strong> kako bi se ovdje prikazali zbirni prosjeci skala procjene i pojedinačni zapisi sugovornika. Za brzi pregled funkcionalnosti možete učitati i 3 ogledna intervjua.
+            </p>
+          </div>
+        </div>
+
+        <div id="detail-drawer" class="detail-drawer is-hidden" aria-live="polite"></div>
+      </section>
+
+      <footer class="sources-footer">
+        <p>
+          <strong>Teorijska podloga upitnika:</strong> Sadržaj pitanja utemeljen je na istraživanjima o vođenju i kulturi škola (Leithwood, Bryk i Schneider, Tschannen-Moran, Hoy i Sweetland, Strike, Peterson i Deal), suvremenoj pedagoškoj praksi i vrednovanju u nastavi glazbe (Curranov model angažmana, formativna povratna informacija i namjerno vježbanje) te domaćim studijama o učiteljskoj profesiji, kompetencijama pedagoga i ravnatelja (Vican, Staničić i suradnici) te finskom modelu obrazovanja (Sahlberg).
+        </p>
+      </footer>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="side-column" aria-label="Navigacija kroz sekcije obrasca">
+      <nav class="nav-panel">
+        <h3>Sekcije obrasca</h3>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#sec-1">
+              <span>1. Osnovni podaci</span>
+              <span class="nav-count" id="nav-sec-1">0/4</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#sec-2">
+              <span>2. Pedagoški aspekt</span>
+              <span class="nav-count" id="nav-sec-2">0/6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#sec-3">
+              <span>3. Organizacijski aspekt</span>
+              <span class="nav-count" id="nav-sec-3">0/6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#sec-4">
+              <span>4. Kulturni aspekt</span>
+              <span class="nav-count" id="nav-sec-4">0/6</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#archive-section">
+              <span>Arhiva i izvoz</span>
+              <span class="nav-count" id="nav-archive-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="inset">
+        <h3>Tipovi pitanja u obrascu</h3>
+        <p>Obrazac sadrži 22 pitanja raspoređena u 5 formata: kratke odgovore, duže tekstove, višestruke odabire, potvrdne okvire te linearne skale i mreže procjene (1–5).</p>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTION_DEFS = [
+      { id: `q1`, section: 1, required: true, type: `text`, label: `Šifra sugovornika` },
+      { id: `q2`, section: 1, required: true, type: `radio`, label: `Područje rada / odjel` },
+      { id: `q3`, section: 1, required: true, type: `radio`, label: `Radni staž` },
+      { id: `q4`, section: 1, required: false, type: `checkbox`, label: `Razine i oblici rada` },
+      { id: `q5`, section: 2, required: true, type: `radio`, label: `Temelj nastavničkog autoriteta` },
+      { id: `q6`, section: 2, required: true, type: `scale`, label: `Formativna povratna informacija vs. brojčane ocjene` },
+      { id: `q7`, section: 2, required: true, type: `textarea`, label: `Razvoj metakognicije i sigurnosti pri pogrešci` },
+      { id: `q8`, section: 2, required: false, type: `checkbox`, label: `Pristupi motivaciji i dobrobiti učenika` },
+      { id: `q9`, section: 2, required: true, type: `matrix`, subIds: [`q9_1`, `q9_2`, `q9_3`], label: `Pedagoška praksa u školi (3 tvrdnje)` },
+      { id: `q10`, section: 2, required: false, type: `textarea`, label: `Najveći pedagoški izazov` },
+      { id: `q11`, section: 3, required: true, type: `scale`, label: `Prostor za pedagoški rad naspram administracije` },
+      { id: `q12`, section: 3, required: false, type: `checkbox`, label: `Organizacijski čimbenici koji otežavaju rad` },
+      { id: `q13`, section: 3, required: true, type: `radio`, label: `Struktura upravljanja i donošenja odluka` },
+      { id: `q14`, section: 3, required: true, type: `scale`, label: `Usklađenost stručnog usavršavanja` },
+      { id: `q15`, section: 3, required: false, type: `radio`, label: `Najvredniji oblik profesionalnog razvoja` },
+      { id: `q16`, section: 3, required: false, type: `textarea`, label: `Prijedlog za unapređenje organizacijskog procesa` },
+      { id: `q17`, section: 4, required: true, type: `textarea`, label: `Temeljne vrijednosti i školski etos` },
+      { id: `q18`, section: 4, required: true, type: `matrix`, subIds: [`q18_1`, `q18_2`, `q18_3`, `q18_4`], label: `Relacijsko povjerenje i klima (4 tvrdnje)` },
+      { id: `q19`, section: 4, required: true, type: `radio`, label: `Odnos individualnog rada i zajedničke odgovornosti` },
+      { id: `q20`, section: 4, required: true, type: `scale`, label: `Partnerstvo s roditeljima i lokalnom zajednicom` },
+      { id: `q21`, section: 4, required: false, type: `textarea`, label: `Što gradi ili narušava povjerenje (primjer)` },
+      { id: `q22`, section: 4, required: false, type: `text`, label: `Završna preporuka za iduću školsku godinu` }
+    ];
+
+    const SAMPLE_INTERVIEWS = [
+      {
+        id: `sample-1`,
+        savedAt: `2026-11-28T10:15:00`,
+        isSample: true,
+        answers: {
+          q1: `OGLED-01 (Klavir)`,
+          q2: `Nastava instrumenta ili pjevanja`,
+          q2_other: ``,
+          q3: `11–20 godina`,
+          q4: [`Osnovna glazbena škola`, `Pripreme za natjecanja i javne produkcije`],
+          q5: `Kvalitetan odnos i povjerenje s učenikom`,
+          q6: `4`,
+          q7: `Učenike od prvog razreda učim kako podijeliti skladbu na kratke cjeline od četiri takta i svirati ih u sporom tempu s jasnim ciljem. Na satu namjerno potičem da sami otkriju gdje je nastala pogreška i zašto, bez kritiziranja, što znatno smanjuje tremu na produkcijama.`,
+          q8: [`Povezivanje repertoara s interesima učenika`, `Individualizirani planovi i tempo rada`, `Nastupi bez natjecateljskog pritiska`],
+          q9_1: `4`, q9_2: `3`, q9_3: `4`,
+          q10: `Učenici viših razreda osnovne glazbene škole često su preopterećeni obvezama iz redovne škole pa teško održavaju kontinuitet svakodnevnog vježbanja.`,
+          q11: `3`,
+          q12: [`Složenost rasporeda i usklađivanje s redovnom školom`, `Neravnoteža radnog i privatnog života`],
+          q13: `Omogućujuća struktura`,
+          q14: `4`,
+          q15: `Stručni skupovi i radionice s kolegama`,
+          q16: `Uvođenje jedinstvenog digitalnog kalendara zauzetosti dvorana i termina za korepeticiju najmanje tri tjedna prije školskih produkcija.`,
+          q17: `Međusobna solidarnost prije nastupa, njegovanje ljubavi prema muziciranju i strpljenje prema različitim sposobnostima djece.`,
+          q18_1: `4`, q18_2: `4`, q18_3: `3`, q18_4: `3`,
+          q19: `Prigodna suradnja`,
+          q20: `4`,
+          q21: `Povjerenje se najviše gradi kada kolege jedni drugima uskoče u pripremi komornih točaka i otvoreno podrže mlađe nastavnike. Narušava se kada se odluke o rasporedu učionica donesu bez prethodnog razgovora.`,
+          q22: `Organizirati dva neformalna otvorena sata po polugodištu unutar odjela radi razmjene metodičkih ideja.`
+        }
+      },
+      {
+        id: `sample-2`,
+        savedAt: `2026-11-28T13:40:00`,
+        isSample: true,
+        answers: {
+          q1: `OGLED-02 (Solfeggio)`,
+          q2: `Teorijski odjel`,
+          q2_other: ``,
+          q3: `6–10 godina`,
+          q4: [`Predškolski glazbeni program`, `Osnovna glazbena škola`, `Srednja glazbena škola`],
+          q5: `Kombinacija podrške i akademskog poticaja`,
+          q6: `3`,
+          q7: `Koristimo kratke samoprovjere slušnih primjera i zajedničku analizu strategija pamćenja ritamskih obrazaca. Učenici koji znaju da pogreška na ploči ne znači odmah lošu ocjenu znatno aktivnije sudjeluju u nastavi.`,
+          q8: [`Suradničko i komorno muziciranje`, `Uključivanje učenika u samovrednovanje`],
+          q9_1: `4`, q9_2: `4`, q9_3: `3`,
+          q10: `Velika heterogenost predznanja u skupnoj nastavi solfeggia i nedovoljna povezanost gradiva s onim što učenici sviraju na nastavi instrumenta.`,
+          q11: `2`,
+          q12: [`Nejasne radne uloge i podjela poslova`, `Složenost rasporeda i usklađivanje s redovnom školom`, `Birokratsko izvještavanje i učestale promjene propisa`],
+          q13: `Tradicionalna hijerarhija`,
+          q14: `3`,
+          q15: `Uzajamni posjeti satima i mentorski rad`,
+          q16: `Redoviti polugodišnji sastanci između nastavnika teorije i nastavnika instrumenata radi usklađivanja programa i ranog uočavanja učenika kojima treba podrška.`,
+          q17: `Snažna tradicija zajedničkih božićnih i godišnjih koncerata te osjećaj ponosa na uspjehe zbora i orkestra.`,
+          q18_1: `3`, q18_2: `3`, q18_3: `3`, q18_4: `2`,
+          q19: `Izoliranost u klasama`,
+          q20: `4`,
+          q21: `Ponekad nedostaje više sluha za prijedloge mlađih kolega na sjednicama, pa ljudi radije šute nego da iznesu drugačije mišljenje.`,
+          q22: `Pokrenuti zajedničke tematske projekte koji povezuju solfeggio i nastavu instrumenata.`
+        }
+      },
+      {
+        id: `sample-3`,
+        savedAt: `2026-11-29T09:20:00`,
+        isSample: true,
+        answers: {
+          q1: `OGLED-03 (Gudači)`,
+          q2: `Skupno muziciranje`,
+          q2_other: ``,
+          q3: `21 i više godina`,
+          q4: [`Osnovna glazbena škola`, `Srednja glazbena škola`, `Pripreme za natjecanja i javne produkcije`],
+          q5: `Kvalitetan odnos i povjerenje s učenikom`,
+          q6: `5`,
+          q7: `U orkestru i komornim sastavima učenici uče slušati jedni druge i preuzimati odgovornost za dionicu. Pogreške analiziramo kao normalan dio pokusa, a ne kao osobni neuspjeh.`,
+          q8: [`Suradničko i komorno muziciranje`, `Nastupi bez natjecateljskog pritiska`, `Individualizirani planovi i tempo rada`],
+          q9_1: `5`, q9_2: `4`, q9_3: `4`,
+          q10: `Očuvanje motivacije kod adolescenata u srednjoj školi i usklađivanje očekivanja roditelja sa stvarnim mogućnostima i željama učenika.`,
+          q11: `3`,
+          q12: [`Nedostatak prostora, instrumenata i tehničke podrške`],
+          q13: `Raspodijeljeno vodstvo`,
+          q14: `4`,
+          q15: `Individualno stručno i umjetničko usavršavanje`,
+          q16: `Planiranje godišnjeg proračuna za redoviti servis školskih instrumenata i nabavu stalaka i nota u dogovoru sa svim pročelnicima odjela.`,
+          q17: `Škola funkcionira najbolje kada dišemo kao orkestar — svatko ima svoju dionicu u klasi, ali pravi smisao dobivamo kada nastupamo zajedno pred publikom.`,
+          q18_1: `5`, q18_2: `4`, q18_3: `4`, q18_4: `4`,
+          q19: `Profesionalna zajednica učenja`,
+          q20: `5`,
+          q21: `Roditelji i lokalna zajednica redovito dolaze na koncerte i rado pomažu u organizaciji gostovanja, što daje snažan vjetar u leđa i učenicima i nastavnicima.`,
+          q22: `Osigurati poseban fond za održavanje školskih instrumenata i zajedničke komorne projekte.`
+        }
+      }
+    ];
+
+    let appState = {
+      draft: {},
+      archive: [],
+      showProbes: true,
+      selectedDetailId: null
+    };
+
+    function isQuestionAnswered(qDef, answers) {
+      if (!answers) return false;
+      if (qDef.type === `checkbox`) {
+        return Array.isArray(answers[qDef.id]) && answers[qDef.id].length > 0;
+      }
+      if (qDef.type === `matrix`) {
+        return qDef.subIds.every(function (subId) {
+          return typeof answers[subId] === `string` && answers[subId].trim() !== ``;
+        });
+      }
+      const val = answers[qDef.id];
+      if (qDef.id === `q2` && val === `Ostalo`) {
+        return typeof answers.q2_other === `string` && answers.q2_other.trim() !== ``;
+      }
+      return typeof val === `string` && val.trim() !== ``;
+    }
+
+    function persistState() {
+      const badge = document.getElementById(`autosave-badge`);
+      if (badge) {
+        badge.textContent = `Spremanje…`;
+        badge.classList.remove(`status-tag--saved`);
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).then(function () {
+          if (badge) {
+            badge.textContent = `Nacrt automatski spremljen`;
+            badge.classList.add(`status-tag--saved`);
+          }
+        }).catch(function () {
+          if (badge) badge.textContent = `Lokalna sesija aktivna`;
+        });
+      }
+    }
+
+    function updateProgressUI() {
+      let totalAnswered = 0;
+      let requiredAnswered = 0;
+      let requiredTotal = 0;
+      const secCounts = { 1: [0, 4], 2: [0, 6], 3: [0, 6], 4: [0, 6] };
+
+      QUESTION_DEFS.forEach(function (qDef) {
+        const answered = isQuestionAnswered(qDef, appState.draft);
+        if (answered) {
+          totalAnswered += 1;
+          secCounts[qDef.section][0] += 1;
+        }
+        if (qDef.required) {
+          requiredTotal += 1;
+          if (answered) requiredAnswered += 1;
+        }
+      });
+
+      const pct = Math.round((totalAnswered / QUESTION_DEFS.length) * 100);
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiPct = document.getElementById(`kpi-percent`);
+      const kpiReq = document.getElementById(`kpi-required`);
+      const kpiSaved = document.getElementById(`kpi-saved-count`);
+      const btnCount = document.getElementById(`btn-archive-count`);
+      const navArch = document.getElementById(`nav-archive-count`);
+      const fill = document.getElementById(`progress-fill`);
+
+      if (kpiProg) kpiProg.textContent = `${totalAnswered} / ${QUESTION_DEFS.length}`;
+      if (kpiPct) kpiPct.textContent = `${pct}% pitanja ispunjeno`;
+      if (kpiReq) kpiReq.textContent = `${requiredAnswered} / ${requiredTotal}`;
+      if (kpiSaved) kpiSaved.textContent = `${appState.archive.length}`;
+      if (btnCount) btnCount.textContent = `${appState.archive.length}`;
+      if (navArch) navArch.textContent = `${appState.archive.length}`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      [1, 2, 3, 4].forEach(function (sec) {
+        const sEl = document.getElementById(`sec-${sec}-count`);
+        const nEl = document.getElementById(`nav-sec-${sec}`);
+        const text = `${secCounts[sec][0]} / ${secCounts[sec][1]}`;
+        if (sEl) sEl.textContent = text;
+        if (nEl) nEl.textContent = `${secCounts[sec][0]}/${secCounts[sec][1]}`;
+      });
+    }
+
+    function clearFieldError(qId) {
+      const block = document.getElementById(`qblock-${qId}`);
+      const err = document.getElementById(`err-${qId}`);
+      if (block) block.classList.remove(`has-error`);
+      if (err) {
+        err.textContent = ``;
+        err.classList.add(`is-hidden`);
+      }
+    }
+
+    function handleInputChange(fieldId, value) {
+      appState.draft[fieldId] = value;
+      const meta = document.getElementById(`meta-${fieldId}`);
+      if (meta) meta.textContent = `${value.length} znakova`;
+      const baseId = fieldId === `q2_other` ? `q2` : fieldId;
+      clearFieldError(baseId);
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleRadioChange(fieldId, value) {
+      appState.draft[fieldId] = value;
+      const container = document.getElementById(`opts-${fieldId}`);
+      if (container) {
+        const items = container.querySelectorAll(`.option-item`);
+        items.forEach(function (item) {
+          const input = item.querySelector(`input[type="radio"]`);
+          if (input && input.checked) {
+            item.classList.add(`is-selected`);
+          } else {
+            item.classList.remove(`is-selected`);
+          }
+        });
+      }
+      if (fieldId === `q2`) {
+        const otherWrap = document.getElementById(`q2-other-wrap`);
+        if (otherWrap) {
+          if (value === `Ostalo`) {
+            otherWrap.classList.remove(`is-hidden`);
+          } else {
+            otherWrap.classList.add(`is-hidden`);
+          }
+        }
+      }
+      clearFieldError(fieldId);
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleCheckboxChange(fieldId) {
+      const container = document.getElementById(`opts-${fieldId}`);
+      const selected = [];
+      if (container) {
+        const items = container.querySelectorAll(`.option-item`);
+        items.forEach(function (item) {
+          const input = item.querySelector(`input[type="checkbox"]`);
+          if (input && input.checked) {
+            selected.push(input.value);
+            item.classList.add(`is-selected`);
+          } else {
+            item.classList.remove(`is-selected`);
+          }
+        });
+      }
+      appState.draft[fieldId] = selected;
+      clearFieldError(fieldId);
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleScaleChange(fieldId, value) {
+      appState.draft[fieldId] = value;
+      const container = document.getElementById(`scale-${fieldId}`);
+      if (container) {
+        const choices = container.querySelectorAll(`.scale-choice`);
+        choices.forEach(function (choice) {
+          const input = choice.querySelector(`input[type="radio"]`);
+          if (input && input.checked) {
+            choice.classList.add(`is-selected`);
+          } else {
+            choice.classList.remove(`is-selected`);
+          }
+        });
+      }
+      clearFieldError(fieldId);
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleMatrixChange(subId, value) {
+      appState.draft[subId] = value;
+      const parentId = subId.split(`_`)[0];
+      clearFieldError(parentId);
+      updateProgressUI();
+      persistState();
+    }
+
+    function toggleProbes(visible) {
+      appState.showProbes = Boolean(visible);
+      const probes = document.querySelectorAll(`[data-probe]`);
+      probes.forEach(function (el) {
+        if (appState.showProbes) {
+          el.classList.remove(`is-hidden`);
+        } else {
+          el.classList.add(`is-hidden`);
+        }
+      });
+      persistState();
+    }
+
+    function jumpToArchive() {
+      const el = document.getElementById(`archive-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function applyDraftToDOM() {
+      const answers = appState.draft || {};
+      const form = document.getElementById(`interview-form`);
+      if (!form) return;
+
+      const textIds = [`q1`, `q2_other`, `q7`, `q10`, `q16`, `q17`, `q21`, `q22`];
+      textIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = typeof answers[id] === `string` ? answers[id] : ``;
+          const meta = document.getElementById(`meta-${id}`);
+          if (meta) meta.textContent = `${el.value.length} znakova`;
+        }
+      });
+
+      [`q2`, `q3`, `q5`, `q13`, `q15`, `q19`].forEach(function (id) {
+        const val = answers[id] || ``;
+        const container = document.getElementById(`opts-${id}`);
+        if (container) {
+          const items = container.querySelectorAll(`.option-item`);
+          items.forEach(function (item) {
+            const input = item.querySelector(`input[type="radio"]`);
+            if (input) {
+              input.checked = input.value === val;
+              item.classList.toggle(`is-selected`, input.checked);
+            }
+          });
+        }
+      });
+
+      const otherWrap = document.getElementById(`q2-other-wrap`);
+      if (otherWrap) {
+        otherWrap.classList.toggle(`is-hidden`, answers.q2 !== `Ostalo`);
+      }
+
+      [`q4`, `q8`, `q12`].forEach(function (id) {
+        const arr = Array.isArray(answers[id]) ? answers[id] : [];
+        const container = document.getElementById(`opts-${id}`);
+        if (container) {
+          const items = container.querySelectorAll(`.option-item`);
+          items.forEach(function (item) {
+            const input = item.querySelector(`input[type="checkbox"]`);
+            if (input) {
+              input.checked = arr.indexOf(input.value) !== -1;
+              item.classList.toggle(`is-selected`, input.checked);
+            }
+          });
+        }
+      });
+
+      [`q6`, `q11`, `q14`, `q20`].forEach(function (id) {
+        const val = answers[id] || ``;
+        const container = document.getElementById(`scale-${id}`);
+        if (container) {
+          const choices = container.querySelectorAll(`.scale-choice`);
+          choices.forEach(function (choice) {
+            const input = choice.querySelector(`input[type="radio"]`);
+            if (input) {
+              input.checked = input.value === val;
+              choice.classList.toggle(`is-selected`, input.checked);
+            }
+          });
+        }
+      });
+
+      [`q9_1`, `q9_2`, `q9_3`, `q18_1`, `q18_2`, `q18_3`, `q18_4`].forEach(function (subId) {
+        const val = answers[subId] || ``;
+        const radios = document.querySelectorAll(`input[name="${subId}"]`);
+        radios.forEach(function (r) {
+          r.checked = r.value === val;
+        });
+      });
+
+      const toggleEl = document.getElementById(`toggle-probes`);
+      if (toggleEl) toggleEl.checked = appState.showProbes !== false;
+      toggleProbes(appState.showProbes !== false);
+      updateProgressUI();
+    }
+
+    function showBanner(id, message, type) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove(`is-hidden`, `feedback-banner--error`, `feedback-banner--success`);
+      if (type === `error`) el.classList.add(`feedback-banner--error`);
+      if (type === `success`) el.classList.add(`feedback-banner--success`);
+    }
+
+    function hideBanner(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add(`is-hidden`);
+    }
+
+    function validateRequiredFields() {
+      const missing = [];
+      QUESTION_DEFS.forEach(function (qDef) {
+        clearFieldError(qDef.id);
+        if (qDef.required && !isQuestionAnswered(qDef, appState.draft)) {
+          missing.push(qDef);
+          const block = document.getElementById(`qblock-${qDef.id}`);
+          const err = document.getElementById(`err-${qDef.id}`);
+          if (block) block.classList.add(`has-error`);
+          if (err) {
+            err.textContent = `Obavezno pitanje nije ispunjeno — unesite odgovor ili odaberite opciju prije spremanja.`;
+            err.classList.remove(`is-hidden`);
+          }
+        }
+      });
+      return missing;
+    }
+
+    function saveInterviewToArchive() {
+      hideBanner(`form-feedback`);
+      const missing = validateRequiredFields();
+      if (missing.length > 0) {
+        showBanner(
+          `form-feedback`,
+          `Nedostaje odgovor na sljedeći broj obaveznih pitanja: ${missing.length}. Dopunite označena polja kako biste spremili intervju.`,
+          `error`
+        );
+        const firstBlock = document.getElementById(`qblock-${missing[0].id}`);
+        if (firstBlock) firstBlock.scrollIntoView({ behavior: `smooth`, block: `center` });
+        return;
+      }
+
+      const clonedAnswers = JSON.parse(JSON.stringify(appState.draft));
+      const entry = {
+        id: `int-${Date.now()}`,
+        savedAt: new Date().toISOString(),
+        isSample: false,
+        answers: clonedAnswers
+      };
+
+      appState.archive.unshift(entry);
+      appState.selectedDetailId = entry.id;
+      appState.draft = {};
+
+      applyDraftToDOM();
+      renderArchive();
+      persistState();
+      showBanner(
+        `form-feedback`,
+        `Intervju „${clonedAnswers.q1}” uspješno je spremljen u arhivu. Obrazac je spreman za sljedećeg kolegu.`,
+        `success`
+      );
+    }
+
+    function clearCurrentDraft(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknite ponovno za brisanje nacrta`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Očisti trenutni obrazac`;
+      }
+      appState.draft = {};
+      QUESTION_DEFS.forEach(function (q) { clearFieldError(q.id); });
+      hideBanner(`form-feedback`);
+      applyDraftToDOM();
+      persistState();
+    }
+
+    function computeScaleAverage(entries, keys) {
+      let sum = 0;
+      let count = 0;
+      entries.forEach(function (entry) {
+        keys.forEach(function (k) {
+          const val = parseFloat(entry.answers && entry.answers[k]);
+          if (!isNaN(val)) {
+            sum += val;
+            count += 1;
+          }
+        });
+      });
+      return count > 0 ? sum / count : 0;
+    }
+
+    function buildBarChartSvg(pedAvg, orgAvg, culAvg, totalCount) {
+      const rows = [
+        { label: `Pedagoški aspekt (Q6, Q9)`, val: pedAvg, colorVar: `var(--data-1)` },
+        { label: `Organizacijski aspekt (Q11, Q14)`, val: orgAvg, colorVar: `var(--data-2)` },
+        { label: `Kulturni i relacijski aspekt (Q18, Q20)`, val: culAvg, colorVar: `var(--data-3)` }
+      ];
+
+      let barsSvg = ``;
+      rows.forEach(function (r, idx) {
+        const y = 26 + idx * 58;
+        const barWidth = Math.max(0, (r.val / 5) * 340);
+        const valLabel = r.val > 0 ? r.val.toFixed(2) : `—`;
+        barsSvg += `
+          <text x="0" y="${y}" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">${r.label}</text>
+          <rect x="0" y="${y + 8}" width="340" height="22" fill="var(--surface-container)"></rect>
+          <rect x="0" y="${y + 8}" width="${barWidth.toFixed(1)}" height="22" fill="${r.colorVar}"></rect>
+          <text x="354" y="${y + 24}" font-family="Public Sans, sans-serif" font-size="15" font-weight="800" fill="var(--on-surface)">${valLabel} / 5.00</text>
+        `;
+      });
+
+      return `
+        <div class="chart-box">
+          <h3>Prosječne ocjene po aspektima (N = ${totalCount})</h3>
+          <svg class="chart-svg" viewBox="0 0 460 205" role="img" aria-label="Usporedba prosječnih ocjena na skali od 1 do 5 po pedagoškom, organizacijskom i kulturnom aspektu">
+            ${barsSvg}
+            <line x1="0" y1="196" x2="340" y2="196" stroke="var(--on-surface)" stroke-width="1.5"></line>
+            <text x="0" y="204" font-family="Public Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">1.0</text>
+            <text x="162" y="204" font-family="Public Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">3.0</text>
+            <text x="324" y="204" font-family="Public Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">5.0</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function formatAnswerValue(qDef, answers) {
+      if (!answers) return `—`;
+      if (qDef.type === `checkbox`) {
+        const arr = answers[qDef.id];
+        return Array.isArray(arr) && arr.length ? arr.join(`; `) : `Nije označeno`;
+      }
+      if (qDef.type === `matrix`) {
+        return qDef.subIds.map(function (s, idx) {
+          return `Tvrdnja ${idx + 1}: ${answers[s] || `—`}/5`;
+        }).join(` | `);
+      }
+      if (qDef.id === `q2` && answers.q2 === `Ostalo`) {
+        return `Ostalo: ${answers.q2_other || `—`}`;
+      }
+      const val = answers[qDef.id];
+      if (!val || String(val).trim() === ``) return `Bez odgovora`;
+      return qDef.type === `scale` ? `${val} / 5` : String(val);
+    }
+
+    function renderDetailDrawer() {
+      const drawer = document.getElementById(`detail-drawer`);
+      if (!drawer) return;
+      if (!appState.selectedDetailId) {
+        drawer.classList.add(`is-hidden`);
+        drawer.innerHTML = ``;
+        return;
+      }
+
+      const entry = appState.archive.find(function (item) { return item.id === appState.selectedDetailId; });
+      if (!entry) {
+        drawer.classList.add(`is-hidden`);
+        drawer.innerHTML = ``;
+        return;
+      }
+
+      let itemsHtml = ``;
+      QUESTION_DEFS.forEach(function (qDef, i) {
+        const ans = formatAnswerValue(qDef, entry.answers);
+        itemsHtml += `
+          <li>
+            <div class="detail-q">${i + 1}. ${escapeHtml(qDef.label)}</div>
+            <div class="detail-a">${escapeHtml(ans)}</div>
+          </li>
+        `;
+      });
+
+      drawer.classList.remove(`is-hidden`);
+      drawer.innerHTML = `
+        <div class="q-header">
+          <h3>Zapisnik intervjua: ${escapeHtml(entry.answers.q1 || `Bez šifre`)}</h3>
+          <button type="button" class="button button--secondary" onclick="closeDetailDrawer()">Zatvori pregled</button>
+        </div>
+        <ul class="detail-list">${itemsHtml}</ul>
+      `;
+    }
+
+    function viewEntryDetail(id) {
+      appState.selectedDetailId = id;
+      renderDetailDrawer();
+      const drawer = document.getElementById(`detail-drawer`);
+      if (drawer) drawer.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function closeDetailDrawer() {
+      appState.selectedDetailId = null;
+      renderDetailDrawer();
+    }
+
+    function deleteArchiveEntry(id, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Potvrdi brisanje`;
+        return;
+      }
+      appState.archive = appState.archive.filter(function (item) { return item.id !== id; });
+      if (appState.selectedDetailId === id) appState.selectedDetailId = null;
+      updateProgressUI();
+      renderArchive();
+      persistState();
+    }
+
+    function renderArchive() {
+      const container = document.getElementById(`archive-content`);
+      if (!container) return;
+
+      if (appState.archive.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Arhiva intervjua još je prazna</h3>
+            <p>
+              Ispunite gornji obrazac i kliknite <strong>Spremi intervju u arhivu</strong> kako bi se ovdje prikazali zbirni prosjeci skala procjene i pojedinačni zapisi sugovornika. Za brzi pregled funkcionalnosti možete učitati i 3 ogledna intervjua.
+            </p>
+          </div>
+        `;
+        renderDetailDrawer();
+        return;
+      }
+
+      const pedAvg = computeScaleAverage(appState.archive, [`q6`, `q9_1`, `q9_2`, `q9_3`]);
+      const orgAvg = computeScaleAverage(appState.archive, [`q11`, `q14`]);
+      const culAvg = computeScaleAverage(appState.archive, [`q18_1`, `q18_2`, `q18_3`, `q18_4`, `q20`]);
+
+      let rowsHtml = ``;
+      appState.archive.forEach(function (entry) {
+        const a = entry.answers || {};
+        const pScore = computeScaleAverage([entry], [`q6`, `q9_1`, `q9_2`, `q9_3`]).toFixed(1);
+        const oScore = computeScaleAverage([entry], [`q11`, `q14`]).toFixed(1);
+        const cScore = computeScaleAverage([entry], [`q18_1`, `q18_2`, `q18_3`, `q18_4`, `q20`]).toFixed(1);
+        const dept = a.q2 === `Ostalo` ? (a.q2_other || `Ostalo`) : (a.q2 || `—`);
+        const tag = entry.isSample ? ` <span class="status-tag">Ogled</span>` : ``;
+
+        rowsHtml += `
+          <tr>
+            <td><strong>${escapeHtml(a.q1 || `—`)}</strong>${tag}</td>
+            <td>${escapeHtml(dept)}</td>
+            <td>${escapeHtml(a.q3 || `—`)}</td>
+            <td class="num">${pScore}</td>
+            <td class="num">${oScore}</td>
+            <td class="num">${cScore}</td>
+            <td>
+              <button type="button" class="button button--secondary" onclick="viewEntryDetail('${entry.id}')">Pregled</button>
+              <button type="button" class="button button--danger" onclick="deleteArchiveEntry('${entry.id}', this)">Obriši</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        ${buildBarChartSvg(pedAvg, orgAvg, culAvg, appState.archive.length)}
+        <div class="matrix-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th scope="col">Šifra</th>
+                <th scope="col">Područje rada</th>
+                <th scope="col">Staž</th>
+                <th scope="col" class="num">Ped. (1–5)</th>
+                <th scope="col" class="num">Org. (1–5)</th>
+                <th scope="col" class="num">Kul. (1–5)</th>
+                <th scope="col">Radnje</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderDetailDrawer();
+    }
+
+    function loadSampleInterviews() {
+      const existingIds = new Set(appState.archive.map(function (i) { return i.id; }));
+      let added = 0;
+      SAMPLE_INTERVIEWS.forEach(function (sample) {
+        if (!existingIds.has(sample.id)) {
+          appState.archive.push(JSON.parse(JSON.stringify(sample)));
+          added += 1;
+        }
+      });
+      if (added > 0) {
+        appState.selectedDetailId = SAMPLE_INTERVIEWS[0].id;
+        updateProgressUI();
+        renderArchive();
+        persistState();
+        showBanner(`archive-feedback`, `Učitana su ${added} ogledna intervjua radi pregleda zbirnih pokazatelja i izvoza.`, `success`);
+      } else {
+        showBanner(`archive-feedback`, `Ogledni intervjui već su učitani u arhivu.`, `success`);
+      }
+    }
+
+    function clearAllArchive(btn) {
+      if (appState.archive.length === 0) {
+        showBanner(`archive-feedback`, `Arhiva je već prazna.`, `error`);
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Kliknite ponovno za brisanje svih zapisa`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Obriši cijelu arhivu`;
+      }
+      appState.archive = [];
+      appState.selectedDetailId = null;
+      updateProgressUI();
+      renderArchive();
+      persistState();
+      showBanner(`archive-feedback`, `Svi zapisi iz arhive su obrisani.`, `success`);
+    }
+
+    function csvCell(val) {
+      const s = String(val === undefined || val === null ? `` : val).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    function getRecordsForExport() {
+      if (appState.archive.length > 0) return appState.archive;
+      const hasDraft = QUESTION_DEFS.some(function (q) { return isQuestionAnswered(q, appState.draft); });
+      if (hasDraft) {
+        return [{ id: `nacrt`, savedAt: new Date().toISOString(), answers: appState.draft }];
+      }
+      return [];
+    }
+
+    function exportArchiveCsv() {
+      const records = getRecordsForExport();
+      if (records.length === 0) {
+        showBanner(`archive-feedback`, `Nema spremljenih intervjua ni ispunjenog nacrta za izvoz.`, `error`);
+        return;
+      }
+
+      const headers = [`Datum spremanja`];
+      QUESTION_DEFS.forEach(function (q, idx) {
+        if (q.type === `matrix`) {
+          q.subIds.forEach(function (subId, sIdx) {
+            headers.push(`${idx + 1}.${sIdx + 1} ${q.label}`);
+          });
+        } else {
+          headers.push(`${idx + 1}. ${q.label}`);
+        }
+      });
+
+      const lines = [headers.map(csvCell).join(`;`)];
+      records.forEach(function (rec) {
+        const a = rec.answers || {};
+        const row = [rec.savedAt || ``];
+        QUESTION_DEFS.forEach(function (q) {
+          if (q.type === `matrix`) {
+            q.subIds.forEach(function (subId) {
+              row.push(a[subId] || ``);
+            });
+          } else if (q.type === `checkbox`) {
+            row.push(Array.isArray(a[q.id]) ? a[q.id].join(`, `) : ``);
+          } else if (q.id === `q2` && a.q2 === `Ostalo`) {
+            row.push(`Ostalo: ${a.q2_other || ``}`);
+          } else {
+            row.push(a[q.id] || ``);
+          }
+        });
+        lines.push(row.map(csvCell).join(`;`));
+      });
+
+      const bom = `\uFEFF`;
+      const csvContent = bom + lines.join(`\r\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `intervjui_glazbena_skola.csv`
+        });
+        showBanner(`archive-feedback`, `Preuzimanje CSV tablice (${records.length} zapisa) je pokrenuto.`, `success`);
+      }
+    }
+
+    function exportArchiveTxt() {
+      const records = getRecordsForExport();
+      if (records.length === 0) {
+        showBanner(`archive-feedback`, `Nema spremljenih intervjua ni ispunjenog nacrta za izvoz.`, `error`);
+        return;
+      }
+
+      const blocks = records.map(function (rec, rIdx) {
+        const header = `============================================================\nINTERVJU #${rIdx + 1} · ŠIFRA: ${(rec.answers && rec.answers.q1) || `Nacrt`}\nDATUM: ${rec.savedAt || ``}\n============================================================`;
+        const qs = QUESTION_DEFS.map(function (q, qIdx) {
+          return `${qIdx + 1}. ${q.label}\nOdgovor: ${formatAnswerValue(q, rec.answers)}`;
+        }).join(`\n\n`);
+        return `${header}\n\n${qs}`;
+      });
+
+      const txtContent = blocks.join(`\n\n\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txtContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `zapisnici_intervjua_glazbena_skola.txt`
+        });
+        showBanner(`archive-feedback`, `Preuzimanje tekstualnog zapisnika (${records.length} zapisa) je pokrenuto.`, `success`);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState.draft = saved.draft && typeof saved.draft === `object` ? saved.draft : {};
+            appState.archive = Array.isArray(saved.archive) ? saved.archive : [];
+            appState.showProbes = saved.showProbes !== undefined ? Boolean(saved.showProbes) : true;
+            appState.selectedDetailId = saved.selectedDetailId || null;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean empty state
+      }
+
+      applyDraftToDOM();
+      renderArchive();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
